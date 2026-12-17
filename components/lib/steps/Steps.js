@@ -14,7 +14,7 @@ export const Steps = React.memo(
         const [idState, setIdState] = React.useState(props.id);
         const elementRef = React.useRef(null);
         const listRef = React.useRef(null);
-        const count = React.Children.count(props.children);
+        const count = props.model ? props.model.length : 0;
 
         const metaData = {
             props,
@@ -44,10 +44,10 @@ export const Steps = React.memo(
                 }
             };
 
-            return mergeProps(ptm(`step.${key}`, { step: stepMetaData }), ptm(`steps.${key}`, { steps: stepMetaData }), ptm(`steps.${key}`, stepMetaData), ptmo(getStepProp(step, 'pt'), key, stepMetaData));
+            return mergeProps(ptm(key, stepMetaData), ptmo(getStepProp(step, 'pt'), key, stepMetaData));
         };
 
-        const getStepProp = (step, name) => StepsBase.getCProp(step, name);
+        const getStepProp = (step, name) => (step ? step[name] : undefined);
 
         const itemClick = (event, item, index) => {
             if (props.readOnly || item.disabled) {
